@@ -1,0 +1,11 @@
+{
+  "name": "star-raid",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node qa/mechanics.cjs",
+    "test:browser": "node qa/phases.cjs && node qa/e2e.cjs"
+  },
+  "devDependencies": { "playwright-core": "1.55.0" }
+}

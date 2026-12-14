@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#030924">
+<title>星际突袭 · STAR RAID</title>
+<style>/* THEME */</style>
+</head>
+<body data-screen="home">
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+ <symbol id="small" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5.5 9h3m-3 4h3m7-4h3m-3 4h3"/></symbol>
+ <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.5 7c0 3-2.5 3-4 1L16 15H8l-2.5 3c-1.5 2-4 2-4-1L3 10q1-5 5-5Z"/><path d="M5 10.5h5M7.5 8v5M15 11h.4M18 9h.4"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4.5" stroke-linecap="butt" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="ufo" viewBox="0 0 28 23"><path d="M7 10a7 7 0 0 1 14 0M2 13q12-10 24 0-12 8-24 0ZM14 19v2m-6-3-2 2m14-2 2 2"/></symbol>
+ <symbol id="trophy" viewBox="0 0 24 24"><g stroke="none" shape-rendering="crispEdges"><path fill="#ff8b28" d="M5 2h14v2h4v7h-2v2h-4v1h-2v2h-2v3h4v3H7v-3h4v-3H9v-2H7v-1H3v-2H1V4h4z"/><path fill="#ffce35" d="M5 2h14v2h4v6h-2v2h-4v1h-2v2H9v-2H7v-1H3v-2H1V4h4zM8 18h8v2H8z"/><path fill="#18204f" d="M3 6h2v4H3zm16 0h2v4h-2z"/><path fill="#fff49b" d="M5 2h14v2H5zm2 3h2v5H7z"/></g></symbol>
+ <symbol id="heart" viewBox="0 0 16 14"><path fill="#ff365d" stroke="none" d="M2 0h4v2h4V0h4v2h2v5h-2v2h-2v2h-2v2H6v-2H4V9H2V7H0V2h2z"/><path stroke="none" fill="#ff99a5" d="M2 2h4v2H4v2H2z"/><path fill="#ab123d" stroke="none" d="M6 11h4v2H6zm4-2h2v2h-2zm2-2h2v2h-2zm2-4h2v4h-2z"/></symbol>
+</defs>
+</svg>
+<main id="stage">
+ <div id="art"><!-- ASSETS --></div>
+ <div id="view" aria-label="战斗区域"></div>
+ <div id="home">
+   <div class="record"><svg><use href="#trophy"/></svg><span>最高分</span><strong id="record">000000</strong></div>
+   <div id="menu">
+     <h1 id="brand" aria-label="星际突袭"></h1>
+     <div class="subtitle" aria-hidden="true"><i></i><em>STAR RAID</em><i></i></div>
+     <div class="startFrame"><button id="play" class="accent"><b class="triangle"></b>开始游戏</button></div>
+     <div class="links">
+       <button data-page="help"><svg><use href="#pad"/></svg>玩法说明</button>
+       <button data-page="guide"><svg><use href="#book"/></svg>武器图鉴</button>
+     </div>
+   </div>
+   <div id="hint"><span class="keyHint"><kbd>←</kbd><kbd>→</kbd> <span>或</span> <kbd>A</kbd><kbd>D</kbd></span><span class="touchHint">滑动屏幕</span>左右移动<i></i>自动射击</div>
+ </div>
+ <div id="hud">
+   <div class="strip">
+     <div class="vitals"><div><label>得分</label><b id="score">000000</b></div><div id="hearts"></div></div>
+     <div id="middle">
+       <div id="wave"><span></span>第 <b id="waveNo">01</b> 波<span></span></div>
+       <div id="hp"><div><strong>灭世之眼</strong><span id="pattern"></span><b id="percent"></b></div><div class="track"><div id="bar"></div></div></div>
+     </div>
+     <div id="weapon"><div><b id="lv"></b><span id="weaponName"></span></div><div id="segments"></div></div>
+     <button class="icon" id="pause" title="暂停 (P)" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
+   </div>
+   <button id="summon"><svg><use href="#ufo"/></svg>召唤 BOSS</button>
+   <div id="news" role="status"><b></b><span></span></div>
+   <div id="warning"><small>⚠ WARNING ⚠</small><b>灭世之眼来袭</b></div>
+ </div>
+ <div id="options">
+   <button id="sound" class="icon" aria-label="关闭声音" title="关闭声音 (M)"><svg><use href="#speaker"/></svg></button>
+   <button id="fullscreen" class="icon" aria-label="全屏" title="全屏 (F)"><svg><use href="#full"/></svg></button>
+ </div>
+ <div id="overlay" hidden>
+  <section role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="panel">
+    <button id="dismiss" class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <small id="kicker"></small><h2 id="dialogTitle"></h2>
+    <div id="content"></div><div id="actions"></div>
+  </section>
+ </div>
+</main>
+<!-- CODE -->
+</body>
+</html>
