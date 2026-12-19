@@ -1,0 +1,42 @@
+name: Publish v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Ma-Jt/star-raid' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the finished file and publish the first stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'v1.0.0 already exists. Leaving it intact.'
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 -H 'Accept: application/vnd.github.raw+json' -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/docs/index.html?ref=$GITHUB_SHA" > 'Star-Raid.html'
+          echo '8b9dc4aebc582813c9ae893a49448ea09deab3e98ed65e40b02577a0edc1faeb  Star-Raid.html' | sha256sum --check
+          cat > notes.md <<'NOTES'
+          **[Star-Raid.html](https://github.com/Ma-Jt/star-raid/releases/download/v1.0.0/Star-Raid.html)**（10.0 MiB）
+          
+          下载后双击文件，用浏览器离线游玩。支持键盘和触控。
+          
+          战机会自动开火。接住金色双箭头，经过六次升级，把双联速射变成两束激光。
+          
+          [在线试玩](https://ma-jt.github.io/star-raid/)　·　[图文介绍](https://github.com/Ma-Jt/star-raid#readme)
+          
+          <details><summary>SHA-256</summary>
+          
+          `8b9dc4aebc582813c9ae893a49448ea09deab3e98ed65e40b02577a0edc1faeb`
+          
+          </details>
+          NOTES
+          gh release create v1.0.0 'Star-Raid.html' --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '星际突袭 · Star Raid · v1.0.0' --notes-file notes.md
